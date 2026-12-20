@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cat Calorie Calculator: Daily Calories, Food &amp; Water Needs</title>
+<meta name="description" content="Free cat calorie calculator: work out your cat's RER and DER, daily dry and wet food portions in grams, cups and cans, water intake and cat age in human years.">
+<link rel="canonical" href="https://kindtaro.github.io/cat-care-calculator/">
+
+<!-- Google AdSense: paste the AdSense loader script here once (replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) and upload ads.txt at the site root.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+--> 
+<meta name="theme-color" content="#e07a3f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Cat Care &amp; Calorie Calculator: RER, DER, Food Portions, Water &amp; Age">
+<meta property="og:description" content="Calculate your cat's daily calories, dry and wet food portions, water intake and human-equivalent age. Free, instant and private.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kindtaro.github.io/cat-care-calculator/">
+<meta property="og:image" content="https://kindtaro.github.io/cat-care-calculator/og-image.png">
+<meta property="og:image:alt" content="Cat Care &amp; Calorie Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Cat Care &amp; Calorie Calculator">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cat Care &amp; Calorie Calculator">
+<meta name="twitter:description" content="Daily calories, food portions, water intake and cat age in human years, all in one free tool.">
+<meta name="twitter:image" content="https://kindtaro.github.io/cat-care-calculator/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cat Care & Calorie Calculator",
+  "url": "https://kindtaro.github.io/cat-care-calculator/",
+  "description": "Free online calculator for cat owners: daily calorie needs (RER and DER), dry and wet food portions, daily water intake and cat age in human years.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are RER and DER?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RER (Resting Energy Requirement) is the energy a cat needs to maintain basic body functions while resting in a comfortable environment. DER (Daily Energy Requirement) is the total number of calories a cat needs per day once life stage, activity and body condition are included. DER = RER × a life-stage factor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the RER formula use an exponent of 0.75?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Energy use does not rise in a straight line with body weight. Smaller animals burn more energy per kilogram than larger ones, so the RER formula (70 × weight in kg^0.75) scales with metabolic body weight instead of raw weight. This is why a 4 kg cat does not need exactly twice the calories of a 2 kg cat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which life-stage factors does this calculator use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kitten 0–4 months: 3.0. Kitten 4–12 months: 2.0. Adult neutered: 1.2. Adult intact: 1.4. Adult overweight or weight loss: 0.8. Adult weight gain: 1.3. Senior (11+ years): 1.1. Pregnant: 2.0. Lactating: 4.0. For adult and senior cats, an inactive setting multiplies the factor by 0.9 and an active setting multiplies it by 1.1. These are commonly used starting points based on NRC, AAHA and AAFP guidance, and individual cats vary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I adjust calories for weight loss?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the Adult — Overweight / Weight Loss option, which applies a factor of 0.8 to RER. Ideally, enter your cat's ideal body weight if your veterinarian has given you one. Cats should lose weight slowly, around 0.5 to 2 percent of body weight per week, because rapid weight loss in cats can cause serious liver disease. Always work with your veterinarian on a weight-loss plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much water does a cat need each day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A healthy cat needs roughly 50 to 60 ml of water per kilogram of body weight per day, which is about 1.7 to 2 fluid ounces per kilogram. This total includes water from food. Wet food is about 70 to 80 percent water, so cats eating wet food drink much less from the bowl than cats eating only dry food, which is about 10 percent water."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is cat age converted to human age?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This tool uses the AAFP and AAHA guideline: the first year of a cat's life equals about 15 human years, the second year adds about 9 more for a total of 24, and each additional year adds about 4 human years. For example, a 5-year-old cat is roughly 36 in human years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert cups and cans into grams?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pet foods differ in density, so check the label for kcal per cup, kcal per can or kcal per 100 g. This calculator converts between them using the weight of one cup of dry food and the weight of one can of wet food, which you can edit. Measuring food on a kitchen scale in grams is more accurate than using a measuring cup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this calculator a substitute for veterinary advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The results are general estimates for healthy cats. Cats with kidney disease, diabetes, hyperthyroidism or other health conditions may have different needs. Talk with your veterinarian before changing your cat's diet or feeding amounts."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#fff8f0;
+  --bg-soft:#fdeedd;
+  --card:#ffffff;
+  --text:#3a2a20;
+  --muted:#7a6454;
+  --primary:#e07a3f;
+  --primary-dark:#b4531e;
+  --primary-hover:#9c4416;
+  --primary-soft:#fde3cf;
+  --accent:#4e7666;
+  --accent-soft:#e3efe9;
+  --border:#f0dfcd;
+  --warn:#b4412b;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 6px 24px rgba(120,70,30,.08);
+  --space:16px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--primary-dark)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--space)}
+header.site{background:linear-gradient(135deg,var(--primary-soft),var(--bg-soft));border-bottom:1px solid var(--border);padding:28px 0 24px}
+header.site h1{margin:0 0 6px;font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.2}
+header.site p{margin:0;color:var(--muted);max-width:680px;font-size:1.05rem}
+.badge{display:inline-block;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.8rem;color:var(--muted);margin-bottom:10px}
+main{padding:20px 0 8px}
+.grid2{display:grid;gap:var(--space);grid-template-columns:1fr;margin-bottom:var(--space)}
+@media(min-width:860px){.grid2{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h2{margin:0 0 4px;font-size:1.25rem}
+.card .sub{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+.field{margin-bottom:14px}
+.field label,.field .lbl{display:block;font-weight:600;margin-bottom:6px;font-size:.95rem}
+.hint{color:var(--muted);font-size:.82rem;margin-top:4px}
+input[type=number],select{width:100%;min-height:48px;padding:10px 14px;font:inherit;color:var(--text);background:#fffdfa;border:1.5px solid var(--border);border-radius:var(--radius-sm);appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:38px}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--primary-dark);outline-offset:2px;border-color:var(--primary-dark)}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--primary-dark);color:#fff;padding:10px 16px;border-radius:0 0 10px 10px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:0}
+input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.seg{display:flex;border:1.5px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;background:#fffdfa}
+.seg button{flex:1;min-height:48px;border:0;background:transparent;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--primary-dark);color:#fff}
+.weight-row{display:grid;grid-template-columns:1fr 130px;gap:10px}
+.equiv{margin-top:6px;font-size:.9rem;color:var(--accent);font-weight:600}
+input[type=range]{width:100%;height:36px;accent-color:var(--primary-dark);margin:0}
+.slider-labels{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.check{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600;cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--primary-dark);flex:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--primary-soft);border-radius:var(--radius-sm);padding:14px;text-align:center}
+.stat.green{background:var(--accent-soft)}
+.stat .k{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.stat .v{font-size:clamp(1.6rem,6vw,2.2rem);font-weight:800;line-height:1.15;color:var(--primary-dark)}
+.stat.green .v{color:#3f6455}
+.stat .u{font-size:.85rem;color:var(--muted)}
+.formula{background:var(--bg);border:1px dashed var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-size:.9rem;word-break:break-word}
+.formula strong{color:var(--primary-dark)}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+.warn{color:var(--warn);font-weight:600}
+table.res{width:100%;border-collapse:collapse;font-size:.93rem}
+table.res th,table.res td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+table.res thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+table.res tbody th{font-weight:700}
+table.res td b,table.res tbody th b{display:block}
+table.res td span,table.res tbody th span{color:var(--muted);font-size:.85rem;font-weight:600}
+.table-scroll{overflow-x:auto}
+.age-big{font-size:clamp(2rem,8vw,3rem);font-weight:800;color:var(--primary-dark);line-height:1.1}
+.pill{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:.95rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 var(--space)}
+.btn{min-height:50px;padding:12px 22px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--primary-dark);color:#fff;flex:1 1 180px;transition:background .15s,transform .05s}
+.btn:hover{background:var(--primary-hover)}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:var(--card);color:var(--primary-dark);border:1.5px solid var(--primary)}
+.btn.alt:hover{background:var(--primary-soft)}
+.toast{min-height:24px;font-size:.92rem;color:var(--accent);font-weight:600;margin:0 0 var(--space)}
+.ad{margin:var(--space) 0;text-align:center}
+.ad .ad-label{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#7d6a5a;margin-bottom:4px}
+.ad .ad-box{min-height:120px;border:1px dashed var(--border);border-radius:var(--radius-sm);background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ad.mid .ad-box,.ad.bottom .ad-box{min-height:250px}
+.ad .ad-box small{color:#7d6a5a}
+.faq{margin-bottom:var(--space)}
+.faq h2{font-size:1.4rem}
+details{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:16px 18px;font-weight:700;min-height:52px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--primary-dark);font-weight:700;flex:none}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 18px 16px;color:var(--muted)}
+footer{background:#3a2a20;color:#ead9c8;margin-top:28px;padding:32px 0 40px;font-size:.92rem}
+footer h2,footer h3{color:#fff;margin:0 0 8px;font-size:1.05rem}
+footer a{color:#ffc9a3}
+footer section{margin-bottom:22px}
+footer p{margin:0 0 8px}
+.disclaimer{background:rgba(255,255,255,.08);border-left:4px solid var(--primary);padding:12px 14px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.noscript{margin:0 0 var(--space);padding:12px 14px;background:var(--primary-soft);border-radius:var(--radius-sm);font-weight:600}
+@media(max-width:480px){.card{padding:16px}.weight-row{grid-template-columns:1fr 112px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media print{.ad,.actions,header .badge,.skip-link{display:none}}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site">
+  <div class="wrap">
+    <span class="badge">Free &middot; Instant &middot; Private</span>
+    <h1>🐱 Cat Care &amp; Calorie Calculator</h1>
+    <p>Calculate your cat's daily calories (RER &amp; DER), dry and wet food portions, water intake, and age in human years. Results update as you type.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- AD SLOT: TOP (below header) -->
+  <aside class="ad top" aria-label="Advertisement">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-box">
+      <!-- Paste your Google AdSense script (once, in <head>) and this ad unit code below:
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+      <small>Ad slot (top)</small>
+    </div>
+  </aside>
+
+  <main id="calculator">
+
+    <noscript><p class="noscript">This calculator runs entirely in your browser and needs JavaScript to calculate. Please enable JavaScript and reload the page.</p></noscript>
+
+    <!-- Row 1: Cat inputs + calorie results -->
+    <div class="grid2">
+      <section class="card" aria-labelledby="h-cat">
+        <h2 id="h-cat">1. About your cat</h2>
+        <p class="sub">Enter weight and choose a life stage.</p>
+
+        <div class="field">
+          <label for="weight">Cat weight</label>
+          <div class="weight-row">
+            <input type="number" id="weight" inputmode="decimal" min="0" step="any" value="4.5" aria-describedby="weightEquiv">
+            <div class="seg" role="group" aria-label="Weight unit">
+              <button type="button" id="unitKg" aria-pressed="true">kg</button>
+              <button type="button" id="unitLb" aria-pressed="false">lb</button>
+            </div>
+          </div>
+          <div class="equiv" id="weightEquiv" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="stage">Life stage / condition</label>
+          <select id="stage">
+            <option value="kitten0">Kitten (0–4 months)</option>
+            <option value="kitten4">Kitten (4–12 months)</option>
+            <option value="neutered" selected>Adult — Neutered</option>
+            <option value="intact">Adult — Intact</option>
+            <option value="loss">Adult — Overweight / Weight Loss</option>
+            <option value="gain">Adult — Weight Gain</option>
+            <option value="senior">Senior (11+ years)</option>
+            <option value="pregnant">Pregnant</option>
+            <option value="lactating">Lactating</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="activity">Activity level</label>
+          <select id="activity">
+            <option value="inactive">Inactive (× 0.9)</option>
+            <option value="normal" selected>Normal (× 1.0)</option>
+            <option value="active">Active (× 1.1)</option>
+          </select>
+          <div class="hint" id="activityHint">Applies to adult and senior cats.</div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-cal">
+        <h2 id="h-cal">Daily calorie needs</h2>
+        <p class="sub">Resting and daily energy requirement.</p>
+        <div id="calResults" aria-live="polite" aria-atomic="true"></div>
+      </section>
+    </div>
+
+    <!-- Row 2: Food inputs + food results -->
+    <div class="grid2">
+      <section class="card" aria-labelledby="h-food">
+        <h2 id="h-food">2. Food details</h2>
+        <p class="sub">Check your food label for calorie content.</p>
+
+        <div class="field">
+          <label for="dryUnit">Dry food calories per…</label>
+          <div class="row">
+            <select id="dryUnit" aria-label="Dry food calorie unit">
+              <option value="cup" selected>kcal / cup</option>
+              <option value="100g">kcal / 100 g</option>
+            </select>
+            <input type="number" id="dryKcal" inputmode="decimal" min="0" step="any" value="350" aria-label="Dry food kcal value">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cupG">Weight of 1 cup of dry food (g)</label>
+          <input type="number" id="cupG" inputmode="decimal" min="1" step="any" value="100">
+          <div class="hint">Typical dry cat food: 85–115 g per cup.</div>
+        </div>
+
+        <div class="field">
+          <label for="wetUnit">Wet food calories per…</label>
+          <div class="row">
+            <select id="wetUnit" aria-label="Wet food calorie unit">
+              <option value="can" selected>kcal / can</option>
+              <option value="100g">kcal / 100 g</option>
+            </select>
+            <input type="number" id="wetKcal" inputmode="decimal" min="0" step="any" value="80" aria-label="Wet food kcal value">
+          </div>
+        </div>
+        <div class="field">
+          <label for="canG">Weight of 1 can / pouch (g)</label>
+          <input type="number" id="canG" inputmode="decimal" min="1" step="any" value="85">
+          <div class="hint">Common sizes: 85 g (3 oz), 156 g (5.5 oz).</div>
+        </div>
+
+        <div class="field">
+          <label for="wetPct">Calories from wet food: <output id="wetPctOut" for="wetPct">30%</output></label>
+          <input type="range" id="wetPct" min="0" max="100" step="5" value="30">
+          <div class="slider-labels"><span>0% (all dry)</span><span>100% (all wet)</span></div>
+        </div>
+
+        <div class="field">
+          <label for="meals">Meals per day</label>
+          <select id="meals">
+            <option value="1">1 meal</option>
+            <option value="2" selected>2 meals</option>
+            <option value="3">3 meals</option>
+            <option value="4">4 meals</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-portion">
+        <h2 id="h-portion">Food portions</h2>
+        <p class="sub">Daily amounts to meet your cat's DER.</p>
+        <div id="foodResults" aria-live="polite" aria-atomic="true"></div>
+      </section>
+    </div>
+
+    <!-- AD SLOT: MIDDLE -->
+    <aside class="ad mid" aria-label="Advertisement">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-box">
+        <!-- Paste your Google AdSense ad unit code for the middle placement here:
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <small>Ad slot (middle)</small>
+      </div>
+    </aside>
+
+    <!-- Row 3: Water + age -->
+    <div class="grid2">
+      <section class="card" aria-labelledby="h-water">
+        <h2 id="h-water">3. Daily water intake</h2>
+        <p class="sub">Based on 50–60 ml per kg of body weight.</p>
+        <label class="check" for="moistOn">
+          <input type="checkbox" id="moistOn" checked>
+          <span>Subtract moisture from wet food</span>
+        </label>
+        <div class="field" id="moistField">
+          <label for="moistPct">Wet food moisture (%)</label>
+          <input type="number" id="moistPct" inputmode="decimal" min="0" max="100" step="any" value="78">
+        </div>
+        <div id="waterResults" aria-live="polite" aria-atomic="true"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-age">
+        <h2 id="h-age">4. Cat age in human years</h2>
+        <p class="sub">AAFP / AAHA guideline conversion.</p>
+        <div class="row">
+          <div class="field">
+            <label for="ageY">Years</label>
+            <input type="number" id="ageY" inputmode="numeric" min="0" max="40" step="1" value="5">
+          </div>
+          <div class="field">
+            <label for="ageM">Months</label>
+            <input type="number" id="ageM" inputmode="numeric" min="0" max="11" step="1" value="0">
+          </div>
+        </div>
+        <div id="ageResults" aria-live="polite" aria-atomic="true"></div>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn" id="copyBtn">📋 Copy results</button>
+      <button type="button" class="btn alt" id="shareBtn">🔗 Share</button>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  </main>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Frequently asked questions</h2>
+
+    <details>
+      <summary>What are RER and DER?</summary>
+      <p>RER (Resting Energy Requirement) is the energy a cat needs to maintain basic body functions while resting in a comfortable environment. DER (Daily Energy Requirement) is the total number of calories a cat needs per day once life stage, activity and body condition are included. DER = RER × a life-stage factor.</p>
+    </details>
+    <details>
+      <summary>Why does the RER formula use an exponent of 0.75?</summary>
+      <p>Energy use does not rise in a straight line with body weight. Smaller animals burn more energy per kilogram than larger ones, so the RER formula (70 × weight in kg^0.75) scales with metabolic body weight instead of raw weight. This is why a 4 kg cat does not need exactly twice the calories of a 2 kg cat.</p>
+    </details>
+    <details>
+      <summary>Which life-stage factors does this calculator use?</summary>
+      <p>Kitten 0–4 months: 3.0. Kitten 4–12 months: 2.0. Adult neutered: 1.2. Adult intact: 1.4. Adult overweight or weight loss: 0.8. Adult weight gain: 1.3. Senior (11+ years): 1.1. Pregnant: 2.0. Lactating: 4.0. For adult and senior cats, an inactive setting multiplies the factor by 0.9 and an active setting multiplies it by 1.1. These are commonly used starting points based on NRC, AAHA and AAFP guidance, and individual cats vary.</p>
+    </details>
+    <details>
+      <summary>How do I adjust calories for weight loss?</summary>
+      <p>Use the Adult — Overweight / Weight Loss option, which applies a factor of 0.8 to RER. Ideally, enter your cat's ideal body weight if your veterinarian has given you one. Cats should lose weight slowly, around 0.5 to 2 percent of body weight per week, because rapid weight loss in cats can cause serious liver disease. Always work with your veterinarian on a weight-loss plan.</p>
+    </details>
+    <details>
+      <summary>How much water does a cat need each day?</summary>
+      <p>A healthy cat needs roughly 50 to 60 ml of water per kilogram of body weight per day, which is about 1.7 to 2 fluid ounces per kilogram. This total includes water from food. Wet food is about 70 to 80 percent water, so cats eating wet food drink much less from the bowl than cats eating only dry food, which is about 10 percent water.</p>
+    </details>
+    <details>
+      <summary>How is cat age converted to human age?</summary>
+      <p>This tool uses the AAFP and AAHA guideline: the first year of a cat's life equals about 15 human years, the second year adds about 9 more for a total of 24, and each additional year adds about 4 human years. For example, a 5-year-old cat is roughly 36 in human years.</p>
+    </details>
+    <details>
+      <summary>How do I convert cups and cans into grams?</summary>
+      <p>Pet foods differ in density, so check the label for kcal per cup, kcal per can or kcal per 100 g. This calculator converts between them using the weight of one cup of dry food and the weight of one can of wet food, which you can edit. Measuring food on a kitchen scale in grams is more accurate than using a measuring cup.</p>
+    </details>
+    <details>
+      <summary>Is this calculator a substitute for veterinary advice?</summary>
+      <p>No. The results are general estimates for healthy cats. Cats with kidney disease, diabetes, hyperthyroidism or other health conditions may have different needs. Talk with your veterinarian before changing your cat's diet or feeding amounts.</p>
+    </details>
+  </section>
+
+  <!-- AD SLOT: BOTTOM -->
+  <aside class="ad bottom" aria-label="Advertisement">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-box">
+      <!-- Paste your Google AdSense ad unit code for the bottom placement here:
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+      <small>Ad slot (bottom)</small>
+    </div>
+  </aside>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <section class="disclaimer" aria-labelledby="h-disc">
+      <h2 id="h-disc">Veterinary disclaimer</h2>
+      <p>This calculator is for informational and educational purposes only. It is not a substitute for professional veterinary advice, diagnosis or treatment. Results are estimates for generally healthy cats. Always consult a veterinarian before changing your cat's diet, feeding amounts or weight-management plan, especially if your cat is a kitten, pregnant, senior or has a medical condition.</p>
+    </section>
+
+    <section id="about" aria-labelledby="h-about">
+      <h2 id="h-about">About</h2>
+      <p>The Cat Care &amp; Calorie Calculator is a free tool built to help cat owners estimate daily calorie needs, plan food portions, check water intake and understand their cat's age in human terms. It uses widely accepted veterinary formulas, including RER = 70 × (body weight in kg)^0.75, together with life-stage factors drawn from common NRC, AAHA and AAFP guidance. The tool runs entirely in your browser, and we aim to keep it simple, accurate and easy to use on any device.</p>
+    </section>
+
+    <section id="privacy" aria-labelledby="h-privacy">
+      <h2 id="h-privacy">Privacy Policy</h2>
+      <p>We respect your privacy. This site does not require an account, and the values you enter in the calculator are processed locally in your browser. We do not send your cat's information to our servers.</p>
+      <p><strong>Local storage:</strong> To save your last inputs for your next visit, this site stores them in your browser's localStorage. This data stays on your device, and you can remove it at any time by clearing your browser's site data.</p>
+      <p><strong>Advertising and cookies:</strong> This site uses Google AdSense to display ads. Google and its partners may use cookies and similar technologies to serve ads based on your prior visits to this and other websites. You can learn how Google uses data and manage ad personalization at <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer" target="_blank">Google's advertising policies page</a> or opt out at <a href="https://www.aboutads.info" rel="noopener noreferrer" target="_blank">aboutads.info</a>.</p>
+      <p><strong>Third-party links:</strong> This site may link to third-party websites. We are not responsible for their content or privacy practices.</p>
+      <p>By using this site you consent to this policy. We may update it from time to time, and changes take effect when posted on this page.</p>
+    </section>
+
+    <p>&copy; <span id="year">2026</span> Cat Care &amp; Calorie Calculator. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Constants ---------- */
+  var KG_PER_LB = 0.45359237;
+  var G_PER_OZ = 28.349523125;
+  var ML_PER_FLOZ = 29.5735295625;
+  var STORE_KEY = 'catCalcStateV1';
+
+  var STAGES = {
+    kitten0:   { label: 'Kitten (0–4 months)',               factor: 3.0, act: false },
+    kitten4:   { label: 'Kitten (4–12 months)',              factor: 2.0, act: false },
+    neutered:  { label: 'Adult — Neutered',                  factor: 1.2, act: true },
+    intact:    { label: 'Adult — Intact',                    factor: 1.4, act: true },
+    loss:      { label: 'Adult — Overweight / Weight Loss',  factor: 0.8, act: true },
+    gain:      { label: 'Adult — Weight Gain',               factor: 1.3, act: true },
+    senior:    { label: 'Senior (11+ years)',                factor: 1.1, act: true },
+    pregnant:  { label: 'Pregnant',                          factor: 2.0, act: false },
+    lactating: { label: 'Lactating',                         factor: 4.0, act: false }
+  };
+  var ACT = { inactive: 0.9, normal: 1.0, active: 1.1 };
+
+  /* ---------- Elements ---------- */
+  function $(id) { return document.getElementById(id); }
+  var els = {
+    weight: $('weight'), stage: $('stage'), activity: $('activity'),
+    dryUnit: $('dryUnit'), dryKcal: $('dryKcal'), cupG: $('cupG'),
+    wetUnit: $('wetUnit'), wetKcal: $('wetKcal'), canG: $('canG'),
+    wetPct: $('wetPct'), meals: $('meals'),
+    moistOn: $('moistOn'), moistPct: $('moistPct'),
+    ageY: $('ageY'), ageM: $('ageM')
+  };
+  var unit = 'kg';
+  var lastText = '';
+
+  /* ---------- Helpers ---------- */
+  function val(el) {
+    var v = parseFloat(el.value);
+    return isFinite(v) ? v : NaN;
+  }
+  function fmt(n, d) {
+    if (!isFinite(n)) return '—';
+    var s = n.toFixed(d);
+    if (d > 0) s = s.replace(/\.?0+$/, '');
+    return s;
+  }
+  var FR = ['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'];
+  function fraction(x, step) {
+    if (!isFinite(x)) return '—';
+    var r = Math.round(x / step) * step;
+    var eighths = Math.round(r * 8);
+    var w = Math.floor(eighths / 8);
+    var e = eighths % 8;
+    var out = (w > 0 ? String(w) : '') + (w > 0 && e > 0 ? ' ' : '') + FR[e];
+    return out === '' ? '0' : out;
+  }
+  function plural(x, one, many) { return x > 1 ? many : one; }
+
+  /* ---------- Unit toggle ---------- */
+  function setUnit(newUnit) {
+    if (newUnit === unit) return;
+    var cur = val(els.weight);
+    if (isFinite(cur)) {
+      var conv = newUnit === 'lb' ? cur / KG_PER_LB : cur * KG_PER_LB;
+      els.weight.value = String(Math.round(conv * 100) / 100);
+    }
+    unit = newUnit;
+    $('unitKg').setAttribute('aria-pressed', unit === 'kg' ? 'true' : 'false');
+    $('unitLb').setAttribute('aria-pressed', unit === 'lb' ? 'true' : 'false');
+    update();
+  }
+  $('unitKg').addEventListener('click', function () { setUnit('kg'); });
+  $('unitLb').addEventListener('click', function () { setUnit('lb'); });
+
+  /* ---------- Storage ---------- */
+  function save() {
+    try {
+      var s = { unit: unit };
+      Object.keys(els).forEach(function (k) {
+        s[k] = els[k].type === 'checkbox' ? els[k].checked : els[k].value;
+      });
+      localStorage.setItem(STORE_KEY, JSON.stringify(s));
+    } catch (e) { /* storage unavailable */ }
+  }
+  function restore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return;
+      if (s.unit === 'lb' || s.unit === 'kg') unit = s.unit;
+      Object.keys(els).forEach(function (k) {
+        if (!(k in s)) return;
+        if (els[k].type === 'checkbox') {
+          els[k].checked = !!s[k];
+        } else if (els[k].tagName === 'SELECT') {
+          var ok = false;
+          for (var i = 0; i < els[k].options.length; i++) {
+            if (els[k].options[i].value === String(s[k])) { ok = true; break; }
+          }
+          if (ok) els[k].value = String(s[k]);
+        } else {
+          els[k].value = String(s[k]);
+        }
+      });
+      $('unitKg').setAttribute('aria-pressed', unit === 'kg' ? 'true' : 'false');
+      $('unitLb').setAttribute('aria-pressed', unit === 'lb' ? 'true' : 'false');
+    } catch (e) { /* ignore corrupt data */ }
+  }
+
+  /* ---------- Age ---------- */
+  function humanAge(y) {
+    if (y <= 0) return 0;
+    if (y <= 1) return y * 15;
+    if (y <= 2) return 15 + (y - 1) * 9;
+    return 24 + (y - 2) * 4;
+  }
+  function catStage(y) {
+    if (y < 7 / 12) return { name: 'Kitten', desc: 'Birth to 6 months: rapid growth and development.' };
+    if (y < 3) return { name: 'Junior', desc: '7 months to 2 years: reaching full size and maturity.' };
+    if (y < 7) return { name: 'Adult', desc: '3 to 6 years: prime of life.' };
+    if (y < 11) return { name: 'Mature', desc: '7 to 10 years: middle age; regular check-ups matter more.' };
+    if (y < 15) return { name: 'Senior', desc: '11 to 14 years: age-related changes become more common.' };
+    return { name: 'Geriatric', desc: '15+ years: needs extra care and frequent vet visits.' };
+  }
+
+  /* ---------- Main update ---------- */
+  function update() {
+    var lines = [];
+    var stageKey = els.stage.value;
+    var st = STAGES[stageKey] || STAGES.neutered;
+
+    // Activity availability
+    els.activity.disabled = !st.act;
+    $('activityHint').textContent = st.act
+      ? 'Adjusts the life-stage factor for adult and senior cats.'
+      : 'Not used for kittens, pregnant or lactating cats.';
+    els.moistPct.disabled = !els.moistOn.checked;
+
+    // Slider label
+    var wetShare = Math.min(100, Math.max(0, val(els.wetPct) || 0));
+    $('wetPctOut').textContent = Math.round(wetShare) + '%';
+
+    // Weight
+    var w = val(els.weight);
+    var kg = NaN;
+    var equiv = $('weightEquiv');
+    if (isFinite(w) && w > 0) {
+      kg = unit === 'kg' ? w : w * KG_PER_LB;
+      var other = unit === 'kg' ? w / KG_PER_LB : w * KG_PER_LB;
+      equiv.textContent = '= ' + fmt(other, 2) + (unit === 'kg' ? ' lb' : ' kg');
+      equiv.className = 'equiv';
+    } else {
+      equiv.textContent = 'Enter a weight greater than zero.';
+      equiv.className = 'equiv warn';
+    }
+
+    var calBox = $('calResults'), foodBox = $('foodResults'), waterBox = $('waterResults');
+    var rer = NaN, der = NaN, factor = NaN;
+
+    if (isFinite(kg)) {
+      var actMult = st.act ? (ACT[els.activity.value] || 1) : 1;
+      factor = Math.round(st.factor * actMult * 1000) / 1000;
+      rer = 70 * Math.pow(kg, 0.75);
+      der = rer * factor;
+
+      var warn = '';
+      if (kg > 12) warn = '<p class="note warn">This weight is unusually high for a cat. Please double-check the value and consult your veterinarian.</p>';
+      else if (kg < 0.1) warn = '<p class="note warn">This weight is unusually low. Please double-check the value.</p>';
+
+      calBox.innerHTML =
+        '<div class="stats">' +
+          '<div class="stat"><div class="k">RER</div><div class="v">' + Math.round(rer) + '</div><div class="u">kcal / day at rest</div></div>' +
+          '<div class="stat green"><div class="k">DER</div><div class="v">' + Math.round(der) + '</div><div class="u">kcal / day target</div></div>' +
+        '</div>' +
+        '<div class="formula">' +
+          '<div><strong>RER</strong> = 70 × (' + fmt(kg, 2) + ' kg)<sup>0.75</sup> = <strong>' + Math.round(rer) + ' kcal</strong></div>' +
+          '<div><strong>DER</strong> = RER × ' + fmt(factor, 2) + ' = <strong>' + Math.round(der) + ' kcal</strong></div>' +
+        '</div>' +
+        '<p class="note">Factor used: <strong>' + fmt(factor, 2) + '</strong> (' + st.label +
+          (st.act && actMult !== 1 ? ', activity × ' + fmt(actMult, 1) : '') + ').</p>' + warn;
+
+      lines.push('Cat Care & Calorie Calculator results');
+      lines.push('Weight: ' + fmt(kg, 2) + ' kg (' + fmt(kg / KG_PER_LB, 2) + ' lb)');
+      lines.push('Life stage: ' + st.label + (st.act ? ', activity ' + els.activity.value : ''));
+      lines.push('RER: ' + Math.round(rer) + ' kcal/day');
+      lines.push('Factor: ' + fmt(factor, 2) + ' | DER: ' + Math.round(der) + ' kcal/day');
+    } else {
+      calBox.innerHTML = '<p class="note">Enter your cat\'s weight to see RER and DER.</p>';
+      lines.push('Cat Care & Calorie Calculator results');
+      lines.push('Enter your cat\'s weight to calculate calories, food portions and water.');
+    }
+
+    /* ----- Food ----- */
+    var dryTotalG = 0, wetTotalG = 0;
+    if (isFinite(der)) {
+      var meals = parseInt(els.meals.value, 10) || 2;
+      var dryKcalNeed = der * (1 - wetShare / 100);
+      var wetKcalNeed = der * (wetShare / 100);
+
+      var dryVal = val(els.dryKcal), cupG = val(els.cupG);
+      var wetVal = val(els.wetKcal), canG = val(els.canG);
+
+      var dry = null, wet = null;
+
+      if (dryKcalNeed > 0.0001) {
+        if (isFinite(dryVal) && dryVal > 0 && isFinite(cupG) && cupG > 0) {
+          var dg, dc;
+          if (els.dryUnit.value === 'cup') {
+            dc = dryKcalNeed / dryVal;
+            dg = dc * cupG;
+          } else {
+            dg = dryKcalNeed / (dryVal / 100);
+            dc = dg / cupG;
+          }
+          dry = { g: dg, cups: dc };
+          dryTotalG = dg;
+        } else dry = 'missing';
+      }
+      if (wetKcalNeed > 0.0001) {
+        if (isFinite(wetVal) && wetVal > 0 && isFinite(canG) && canG > 0) {
+          var wg, wc;
+          if (els.wetUnit.value === 'can') {
+            wc = wetKcalNeed / wetVal;
+            wg = wc * canG;
+          } else {
+            wg = wetKcalNeed / (wetVal / 100);
+            wc = wg / canG;
+          }
+          wet = { g: wg, cans: wc };
+          wetTotalG = wg;
+        } else wet = 'missing';
+      }
+
+      var rows = '';
+      lines.push('Food plan (' + Math.round(100 - wetShare) + '% dry / ' + Math.round(wetShare) + '% wet, ' + meals + ' meals/day):');
+
+      if (dry === 'missing') {
+        rows += '<tr><th scope="row"><b>Dry food</b><span>' + Math.round(dryKcalNeed) + ' kcal</span></th><td colspan="2" class="warn">Enter dry food kcal and cup weight.</td></tr>';
+      } else if (dry) {
+        var dp = dry.g / meals, dpc = dry.cups / meals;
+        rows += '<tr><th scope="row"><b>Dry food</b><span>' + Math.round(dryKcalNeed) + ' kcal</span></th>' +
+          '<td><b>' + Math.round(dry.g) + ' g</b><span>' + fmt(dry.g / G_PER_OZ, 1) + ' oz</span><br><span>' + fraction(dry.cups, 0.125) + ' ' + plural(dry.cups, 'cup', 'cups') + ' (' + fmt(dry.cups, 2) + ')</span></td>' +
+          '<td><b>' + fmt(dp, 0) + ' g</b><span>' + fmt(dp / G_PER_OZ, 1) + ' oz</span><br><span>' + fraction(dpc, 0.125) + ' ' + plural(dpc, 'cup', 'cups') + ' (' + fmt(dpc, 2) + ')</span></td></tr>';
+        lines.push('- Dry: ' + Math.round(dry.g) + ' g (' + fmt(dry.g / G_PER_OZ, 1) + ' oz, ' + fmt(dry.cups, 2) + ' cups) per day; ' + fmt(dp, 0) + ' g per meal');
+      }
+      if (wet === 'missing') {
+        rows += '<tr><th scope="row"><b>Wet food</b><span>' + Math.round(wetKcalNeed) + ' kcal</span></th><td colspan="2" class="warn">Enter wet food kcal and can weight.</td></tr>';
+      } else if (wet) {
+        var wp = wet.g / meals, wpc = wet.cans / meals;
+        rows += '<tr><th scope="row"><b>Wet food</b><span>' + Math.round(wetKcalNeed) + ' kcal</span></th>' +
+          '<td><b>' + Math.round(wet.g) + ' g</b><span>' + fmt(wet.g / G_PER_OZ, 1) + ' oz</span><br><span>' + fraction(wet.cans, 0.25) + ' ' + plural(wet.cans, 'can', 'cans') + ' (' + fmt(wet.cans, 2) + ')</span></td>' +
+          '<td><b>' + fmt(wp, 0) + ' g</b><span>' + fmt(wp / G_PER_OZ, 1) + ' oz</span><br><span>' + fraction(wpc, 0.25) + ' ' + plural(wpc, 'can', 'cans') + ' (' + fmt(wpc, 2) + ')</span></td></tr>';
+        lines.push('- Wet: ' + Math.round(wet.g) + ' g (' + fmt(wet.g / G_PER_OZ, 1) + ' oz, ' + fmt(wet.cans, 2) + ' cans) per day; ' + fmt(wp, 0) + ' g per meal');
+      }
+
+      foodBox.innerHTML =
+        '<div class="table-scroll"><table class="res"><caption class="sr-only">Daily and per-meal food portions</caption><thead><tr><th scope="col">Food</th><th scope="col">Per day</th><th scope="col">Per meal (' + meals + ')</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="note">Cup and can fractions are rounded to the nearest 1/8 cup and 1/4 can. Weigh food in grams for best accuracy. Treats should be under 10% of daily calories.</p>';
+    } else {
+      foodBox.innerHTML = '<p class="note">Enter your cat\'s weight to see food portions.</p>';
+    }
+
+    /* ----- Water ----- */
+    if (isFinite(kg)) {
+      var low = kg * 50, mid = kg * 55, high = kg * 60;
+      var moistPct = Math.min(100, Math.max(0, val(els.moistPct)));
+      var useMoist = els.moistOn.checked && isFinite(moistPct);
+      var wetWater = useMoist ? wetTotalG * moistPct / 100 : 0;
+      var drinkMid = Math.max(0, mid - wetWater);
+      var drinkLow = Math.max(0, low - wetWater);
+      var drinkHigh = Math.max(0, high - wetWater);
+
+      var html =
+        '<div class="stats">' +
+          '<div class="stat"><div class="k">Total water</div><div class="v">' + Math.round(mid) + '</div><div class="u">ml / day (' + fmt(mid / ML_PER_FLOZ, 1) + ' fl oz)</div></div>' +
+          '<div class="stat green"><div class="k">' + (useMoist ? 'Drinking water' : 'Total to drink') + '</div><div class="v">' + Math.round(drinkMid) + '</div><div class="u">ml / day (' + fmt(drinkMid / ML_PER_FLOZ, 1) + ' fl oz)</div></div>' +
+        '</div>' +
+        '<p class="note">Healthy range (50–60 ml/kg): <strong>' + Math.round(low) + '–' + Math.round(high) + ' ml</strong> (' + fmt(low / ML_PER_FLOZ, 1) + '–' + fmt(high / ML_PER_FLOZ, 1) + ' fl oz) total per day.</p>';
+      if (useMoist) {
+        html += '<p class="note">Moisture from wet food (' + fmt(moistPct, 0) + '% of ' + Math.round(wetTotalG) + ' g): <strong>' + Math.round(wetWater) + ' ml</strong> (' + fmt(wetWater / ML_PER_FLOZ, 1) + ' fl oz). Additional drinking water range: ' + Math.round(drinkLow) + '–' + Math.round(drinkHigh) + ' ml.</p>';
+      }
+      waterBox.innerHTML = html;
+
+      lines.push('Water: ' + Math.round(mid) + ' ml/day total (' + fmt(mid / ML_PER_FLOZ, 1) + ' fl oz); range ' + Math.round(low) + '–' + Math.round(high) + ' ml');
+      if (useMoist) lines.push('Drinking water after wet food moisture: ' + Math.round(drinkMid) + ' ml (' + fmt(drinkMid / ML_PER_FLOZ, 1) + ' fl oz)');
+    } else {
+      waterBox.innerHTML = '<p class="note">Enter your cat\'s weight to see water needs.</p>';
+    }
+
+    /* ----- Age ----- */
+    var ay = val(els.ageY), am = val(els.ageM);
+    if (!isFinite(ay) || ay < 0) ay = 0;
+    if (!isFinite(am) || am < 0) am = 0;
+    var totalYears = ay + am / 12;
+    var ayNorm = ay + Math.floor(am / 12), amNorm = am % 12;
+    var ageBox = $('ageResults');
+    if (totalYears > 0 && totalYears <= 45) {
+      var h = humanAge(totalYears);
+      var cs = catStage(totalYears);
+      ageBox.innerHTML =
+        '<div class="stat" style="margin-bottom:10px"><div class="k">Human-equivalent age</div><div class="age-big">≈ ' + Math.round(h) + '</div><div class="u">years</div></div>' +
+        '<p><span class="pill">' + cs.name + '</span></p>' +
+        '<p class="note">' + cs.desc + '</p>' +
+        '<p class="note">1 year ≈ 15, 2 years ≈ 24, then +4 human years for each additional cat year.</p>';
+      lines.push('Age: ' + (ayNorm > 0 ? ayNorm + ' y ' : '') + (amNorm > 0 ? amNorm + ' m ' : '') + '≈ ' + Math.round(h) + ' human years (' + cs.name + ')');
+    } else {
+      ageBox.innerHTML = '<p class="note">Enter your cat\'s age (up to 45 years).</p>';
+    }
+
+    lines.push('Estimates only. Consult your veterinarian before changing your cat\'s diet.');
+    lastText = lines.join('\n');
+    save();
+  }
+
+  /* ---------- Copy / Share ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.textContent = ''; }, 3500);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  $('copyBtn').addEventListener('click', function () {
+    copyText(lastText).then(function (ok) {
+      toast(ok ? 'Results copied to clipboard.' : 'Copy failed. Please select and copy manually.');
+    });
+  });
+  $('shareBtn').addEventListener('click', function () {
+    var data = { title: 'Cat Care & Calorie Calculator', text: lastText, url: location.href };
+    if (navigator.share) {
+      navigator.share(data).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyText(lastText + '\n' + location.href).then(function (ok) {
+          toast(ok ? 'Sharing unavailable. Results and link copied instead.' : 'Sharing failed.');
+        });
+      });
+    } else {
+      copyText(lastText + '\n' + location.href).then(function (ok) {
+        toast(ok ? 'Results and link copied to clipboard.' : 'Sharing is not supported in this browser.');
+      });
+    }
+  });
+
+  /* ---------- Events & init ---------- */
+  var calc = $('calculator');
+  calc.addEventListener('input', update);
+  calc.addEventListener('change', update);
+
+  $('year').textContent = new Date().getFullYear();
+  restore();
+  update();
+})();
+</script>
+</body>
+</html>

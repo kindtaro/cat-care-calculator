@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kindtaro.github.io/cat-care-calculator/sitemap.xml
