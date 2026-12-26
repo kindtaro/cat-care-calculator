@@ -218,6 +218,39 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:1.4rem;color:var(--primary-dark);font-weight:700;flex:none}
 details[open] summary::after{content:"–"}
 details p{margin:0;padding:0 18px 16px;color:var(--muted)}
+/* 2027 Cat Planner promo (Gumroad) */
+.planner{margin:8px 0 var(--space);padding:24px;background:linear-gradient(180deg,#fff 0%,#fff3e6 100%);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.planner-kicker{margin:0 0 6px;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.planner h2{margin:0 0 6px;font-size:1.4rem;line-height:1.25}
+.planner-lede{margin:0 0 18px;color:var(--muted);max-width:720px}
+.planner-lede strong{color:var(--text)}
+.plan-feature{display:grid;grid-template-columns:1fr;gap:18px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:0 4px 14px rgba(120,70,30,.06)}
+@media(min-width:760px){.plan-feature{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}}
+.plan-feature-media{display:block;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);line-height:0}
+.plan-feature-media img{display:block;width:100%;height:auto}
+.plan-tag{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:var(--accent-soft);color:#3f6455;font-size:.78rem;font-weight:800;letter-spacing:.02em}
+.plan-feature h3{margin:0 0 6px;font-size:1.3rem;line-height:1.25}
+.plan-feature h3 span{color:var(--muted);font-weight:600;font-size:1rem}
+.plan-desc{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+.plan-list{margin:0 0 16px;padding-left:1.15em;font-size:.92rem}
+.plan-list li{margin-bottom:4px}
+.plan-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.plan-cta{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:999px;background:var(--primary-dark);color:#fff;font-weight:800;text-decoration:none;font-size:1rem;transition:background .15s}
+.plan-cta:hover{background:var(--primary-hover)}
+.plan-cta:focus-visible,.plan-mini:focus-visible{outline:3px solid var(--primary-dark);outline-offset:2px}
+.plan-price-note{font-size:.82rem;color:var(--muted)}
+.plan-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:720px){.plan-grid{grid-template-columns:repeat(3,1fr)}}
+.plan-mini{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;text-decoration:none;color:var(--text);transition:border-color .15s,box-shadow .15s}
+.plan-mini:hover{border-color:var(--primary);box-shadow:0 4px 14px rgba(120,70,30,.10)}
+.plan-mini:hover .plan-mini-price{background:var(--primary-hover)}
+.plan-mini img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--border)}
+.plan-mini-body{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px}
+.plan-mini-text{min-width:0}
+.plan-mini-name{display:block;font-weight:800;font-size:.98rem;line-height:1.3}
+.plan-mini-sub{display:block;color:var(--muted);font-size:.82rem;font-weight:600}
+.plan-mini-price{flex:none;font-weight:800;font-size:.95rem;color:#fff;background:var(--primary-dark);border-radius:999px;padding:5px 14px}
+.plan-foot{margin:12px 0 0;font-size:.82rem;color:var(--muted)}
 footer{background:#3a2a20;color:#ead9c8;margin-top:28px;padding:32px 0 40px;font-size:.92rem}
 footer h2,footer h3{color:#fff;margin:0 0 8px;font-size:1.05rem}
 footer a{color:#ffc9a3}
@@ -226,9 +259,9 @@ footer p{margin:0 0 8px}
 .disclaimer{background:rgba(255,255,255,.08);border-left:4px solid var(--primary);padding:12px 14px;border-radius:8px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .noscript{margin:0 0 var(--space);padding:12px 14px;background:var(--primary-soft);border-radius:var(--radius-sm);font-weight:600}
-@media(max-width:480px){.card{padding:16px}.weight-row{grid-template-columns:1fr 112px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-@media print{.ad,.actions,header .badge,.skip-link{display:none}}
+@media(max-width:480px){.card{padding:16px}.weight-row{grid-template-columns:1fr 112px}.planner{padding:16px}.plan-feature{padding:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.plan-cta,.plan-mini{transition:none}}
+@media print{.ad,.actions,header .badge,.skip-link,.planner{display:none}}
 </style>
 </head>
 <body>
@@ -476,6 +509,60 @@ footer p{margin:0 0 8px}
       <small>Ad slot (bottom)</small>
     </div>
   </aside>
+
+  <!-- 2027 Cat Planner promo (Gumroad) -->
+  <section class="planner" id="planner" aria-labelledby="h-planner">
+    <p class="planner-kicker">🐾 From our shop</p>
+    <h2 id="h-planner">Plan 2027 with Iseul, Nero &amp; Kkaggung</h2>
+    <p class="planner-lede">Our <strong>2027 Cat Lover's Digital Planner</strong> is a cozy, fully hyperlinked 72-page PDF illustrated with our three cats. One tap moves you between months, weeks, a Cat Care Log and note pages — in GoodNotes, Notability or any PDF annotation app.</p>
+
+    <article class="plan-feature">
+      <a class="plan-feature-media" href="https://2519651075998.gumroad.com/l/2027-cat-planner-samnyangi?utm_source=cat_care_calculator&amp;utm_medium=banner&amp;utm_campaign=2027_cat_planner" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <img src="img/planner-samnyangi.webp" width="960" height="540" loading="lazy" decoding="async" alt="">
+      </a>
+      <div class="plan-feature-body">
+        <p class="plan-tag">Best value · All 3 cats + 110 stickers</p>
+        <h3>Samnyangi Bundle <span>— All 3 Cats</span></h3>
+        <p class="plan-desc">All three editions in one planner, plus 110 bonus cat stickers to decorate it.</p>
+        <ul class="plan-list">
+          <li>72 pages · 12 monthly + 53 weekly spreads</li>
+          <li>Cat Care Log + 4 note templates</li>
+          <li>1,292+ clickable hyperlinks, tabs on every page</li>
+          <li>110 bonus stickers (3 ZIPs, transparent PNG)</li>
+        </ul>
+        <div class="plan-cta-row">
+          <a class="plan-cta" href="https://2519651075998.gumroad.com/l/2027-cat-planner-samnyangi?utm_source=cat_care_calculator&amp;utm_medium=banner&amp;utm_campaign=2027_cat_planner" target="_blank" rel="noopener noreferrer">Get the Samnyangi Bundle — $9 <span aria-hidden="true">→</span></a>
+          <span class="plan-price-note">Instant download · USD</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="plan-grid">
+      <a class="plan-mini" href="https://2519651075998.gumroad.com/l/2027-cat-planner-iseul?utm_source=cat_care_calculator&amp;utm_medium=banner&amp;utm_campaign=2027_cat_planner" target="_blank" rel="noopener noreferrer">
+        <img src="img/planner-iseul.webp" width="640" height="360" loading="lazy" decoding="async" alt="2027 Cat Lover's Digital Planner — Iseul Edition cover with orange tabby Iseul">
+        <span class="plan-mini-body">
+          <span class="plan-mini-text"><span class="plan-mini-name">Iseul Edition</span><span class="plan-mini-sub">Orange Tabby</span></span>
+          <span class="plan-mini-price">$6 <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="plan-mini" href="https://2519651075998.gumroad.com/l/2027-cat-planner-nero?utm_source=cat_care_calculator&amp;utm_medium=banner&amp;utm_campaign=2027_cat_planner" target="_blank" rel="noopener noreferrer">
+        <img src="img/planner-nero.webp" width="640" height="360" loading="lazy" decoding="async" alt="2027 Cat Lover's Digital Planner — Nero Edition cover with black cat Nero">
+        <span class="plan-mini-body">
+          <span class="plan-mini-text"><span class="plan-mini-name">Nero Edition</span><span class="plan-mini-sub">Black Cat</span></span>
+          <span class="plan-mini-price">$6 <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="plan-mini" href="https://2519651075998.gumroad.com/l/2027-cat-planner-kkaggung?utm_source=cat_care_calculator&amp;utm_medium=banner&amp;utm_campaign=2027_cat_planner" target="_blank" rel="noopener noreferrer">
+        <img src="img/planner-kkaggung.webp" width="640" height="360" loading="lazy" decoding="async" alt="2027 Cat Lover's Digital Planner — Kkaggung Edition cover with calico kitten Kkaggung">
+        <span class="plan-mini-body">
+          <span class="plan-mini-text"><span class="plan-mini-name">Kkaggung Edition</span><span class="plan-mini-sub">Calico Kitten</span></span>
+          <span class="plan-mini-price">$6 <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+    </div>
+
+    <p class="plan-foot">These are our own digital products, sold through Gumroad · Prices in USD · Instant download, no physical item is shipped.</p>
+  </section>
 
 </div>
 
